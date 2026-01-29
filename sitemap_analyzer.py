@@ -20,7 +20,7 @@ attempts = 0
 while response is None or response.status_code != 200:
     try:
         print(f"Attempting to call {SITEMAP_URL}...")
-        response = requests.get(SITEMAP_URL, headers={"User-Agent": user_agent})
+        response = requests.get(SITEMAP_URL, headers={"User-Agent": user_agent}, timeout=10)
         
         if response.status_code != 200:
             print(f"Status: {response.status_code}. Retrying in 5 seconds...")
